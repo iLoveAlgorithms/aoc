@@ -1,32 +1,53 @@
-use std::fs::File;
-use std::io::{self, BufRead};
+use std::fs::read_to_string;
 
 use std::collections::HashMap;
 
 fn main() -> std::io::Result<()> {
-    let file = File::open("./input.txt")?;
-    let reader = io::BufReader::new(file);
+    let ids: String = read_to_string("./input.txt")?;
 
+    println!("{}", part1(&ids));
+    println!("{}", part2(&ids));
+    Ok(())
+}
+
+pub fn part1(ids: &String) -> i32 {
+    let vals = get_sorted_values(ids);
+    let keys: Vec<i32> = vals.iter().rev().map(|&(key, _)| key).collect();
+    keys.iter().copied().take(3).reduce(|acc, x| acc * x).unwrap()
+}
+
+pub fn part2(ids: &String) -> i32 {
+    let vals = get_sorted_values(ids);
+    let keys: Vec<i32> = vals.iter().map(|&(key, _)| key).collect();
+    keys.iter().copied().take(3).reduce(|acc, x| acc * x).unwrap()
+}
+
+pub fn get_sorted_values(ids: &String) -> Vec<(i32, i32)> {
     let mut counts: HashMap<i32, i32> = HashMap::new();
-    for line in reader.lines() {
-        let line = line?; // Handle possible I/O errors
-        counts.entry(line.parse().expect("Num"))
+    for id in ids.lines() {
+        counts.entry(id.parse().expect("Num"))
             .and_modify(|count| *count += 1 )
             .or_insert(1);
     }
 
-    let mut vals: Vec<_> = counts.iter().collect();
-    vals.sort_unstable_by_key(|(_, val)| **val);
+    let mut vals: Vec<_> = counts.into_iter().collect();
+    vals.sort_unstable_by_key(|(_, val)| *val);
+    vals
+}
 
-    // Part 1
-    let keys: Vec<i32> = vals.iter().rev().map(|&(&key, _)| key).collect();
-    let top3 = keys.iter().copied().take(3).reduce(|acc, x| acc * x).unwrap();
-    println!("{:?}", top3);
 
-    // Part 2
-    let keys: Vec<i32> = keys.into_iter().rev().collect();
-    let bottom_3 = keys.iter().copied().take(3).reduce(|acc, x| acc * x).unwrap();
-    println!("{:?}", bottom_3);
+#[cfg(test)]
+mod tests {
+    use crate::*;
 
-    Ok(())
+    #[test]
+    fn example() {
+        // Part 1
+        let input = read_to_string("./test.txt").expect("Real file");
+        assert_eq!(186276, part1(&input));
+
+        // Part 2
+        let input = read_to_string("./test.txt").expect("Real file");
+        assert_eq!(193050, part2(&input));
+    }
 }
