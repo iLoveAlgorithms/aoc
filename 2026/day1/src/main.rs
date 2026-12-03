@@ -41,13 +41,14 @@ mod tests {
     use crate::*;
 
     #[test]
-    fn example() {
-        // Part 1
+    fn test_part1() {
         let input = read_to_string("./test.txt").expect("Real file");
-        assert_eq!(186276, part1(&input));
+        assert_eq!(part1(&input), 186276);
+    }
 
-        // Part 2
+    #[test]
+    fn test_part2() {
         let input = read_to_string("./test.txt").expect("Real file");
-        assert_eq!(193050, part2(&input));
+        assert_eq!(part2(&input), 193050);
     }
 }

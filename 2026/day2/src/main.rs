@@ -44,25 +44,26 @@ mod tests {
     use crate::*;
 
     #[test]
-    fn example() {
-        // Part 1
+    fn test_part1() {
         let input = String::from("roygbv");
-        assert_eq!(11, part1(&input));
+        assert_eq!(part1(&input), 11);
 
         let input = String::from("vbgyor");
-        assert_eq!(30, part1(&input));
+        assert_eq!(part1(&input), 30);
 
         let input = String::from("vvvvvv");
-        assert_eq!(35, part1(&input));
+        assert_eq!(part1(&input), 35);
+    }
 
-        // Part 2
+    #[test]
+    fn test_part2() {
         let input = String::from("vrvbvg");
-        assert_eq!(33, part2(&input));
+        assert_eq!(part2(&input), 33);
 
         let input = String::from("groovyyoyo");
-        assert_eq!(55, part2(&input));
+        assert_eq!(part2(&input), 55);
 
         let input = String::from("roygbvroygbvroygbv");
-        assert_eq!(103, part2(&input));
+        assert_eq!(part2(&input), 103);
     }
 }
