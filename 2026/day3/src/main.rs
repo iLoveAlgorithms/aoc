@@ -11,27 +11,27 @@ fn main() -> std::io::Result<()> {
 }
 
 pub fn part1(ids: &str) -> i32 {
-    let matrix: Vec<Vec<char>> = ids
+    let trees: HashSet<(usize, usize)> = ids
         .lines()
-        .map(|line| line.chars().collect())
+        .enumerate()
+        .flat_map(|(i, line)| {
+            line
+                .chars()
+                .enumerate()
+                .filter(|(_, c)| *c == '#')
+                .map(move |(j, _)| (i, j))
+        })
         .collect();
-    let height = matrix.len();
-    let width = matrix[0].len();
-
+    
     let mut count = 0;
-    for i in 0..height {
-        for j in 0..width {
-            if matrix[i][j] == '#' {
-                for k in (j + 1)..width {
-                    let length = k - j; 
-                    if
-                        i + length < height &&
-                        matrix[i][k] == '#' &&
-                        matrix[i + length][j] == '#' &&
-                        matrix[i + length][k] == '#'
-                    {
-                        count += 1;
-                    }
+    for (i1, j1) in &trees {
+        for (i2, j2) in &trees {
+            if i1 < i2 && j1 < j2 && i2 - i1 == j2 - j1 {
+                if 
+                    trees.contains(&(*i1, *j2)) &&
+                    trees.contains(&(*i2, *j1))
+                {
+                    count += 1;
                 }
             }
         }
@@ -40,6 +40,8 @@ pub fn part1(ids: &str) -> i32 {
 }
 
 pub fn part2(ids: &str) -> i32 {
+    // let height = ids.lines().count();
+    // let width = ids.lines().next().unwrap().chars().count();
     let trees: HashSet<(usize, usize)> = ids
         .lines()
         .enumerate()
