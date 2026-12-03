@@ -40,7 +40,7 @@ pub fn part1(ids: &str) -> i32 {
 }
 
 pub fn part2(ids: &str) -> i32 {
-    let mut trees: HashSet<(usize, usize)> = ids
+    let trees: HashSet<(usize, usize)> = ids
         .lines()
         .enumerate()
         .flat_map(|(i, line)| {
