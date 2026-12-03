@@ -10,19 +10,19 @@ fn main() -> std::io::Result<()> {
     Ok(())
 }
 
-pub fn part1(ids: &String) -> i32 {
+pub fn part1(ids: &str) -> i32 {
     let vals = get_sorted_values(ids);
     let keys: Vec<i32> = vals.iter().rev().map(|&(key, _)| key).collect();
     keys.iter().copied().take(3).reduce(|acc, x| acc * x).unwrap()
 }
 
-pub fn part2(ids: &String) -> i32 {
+pub fn part2(ids: &str) -> i32 {
     let vals = get_sorted_values(ids);
     let keys: Vec<i32> = vals.iter().map(|&(key, _)| key).collect();
     keys.iter().copied().take(3).reduce(|acc, x| acc * x).unwrap()
 }
 
-pub fn get_sorted_values(ids: &String) -> Vec<(i32, i32)> {
+pub fn get_sorted_values(ids: &str) -> Vec<(i32, i32)> {
     let mut counts: HashMap<i32, i32> = HashMap::new();
     for id in ids.lines() {
         counts.entry(id.parse().expect("Num"))

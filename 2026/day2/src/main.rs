@@ -9,7 +9,7 @@ fn main() -> std::io::Result<()> {
     Ok(())
 }
 
-pub fn part1(program: &String) -> i32 {
+pub fn part1(program: &str) -> i32 {
     const PATTERN: &str = "roygbv";
 
     // Part 1
@@ -29,12 +29,11 @@ pub fn part1(program: &String) -> i32 {
     distance as i32
 }
 
-pub fn part2(program: &String) -> i32 {
+pub fn part2(program: &str) -> i32 {
     const PATTERN: &str = "roygbv";
     let final_colour =
         PATTERN.len() - 
         PATTERN.chars().rev().position(|c| !program.contains(c)).unwrap_or(1);
-    println!("{}", final_colour);
     let distance = program.len() * PATTERN.len() - final_colour;
     distance as i32
 }
@@ -45,25 +44,25 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        let input = String::from("roygbv");
+        let input = "roygbv";
         assert_eq!(part1(&input), 11);
 
-        let input = String::from("vbgyor");
+        let input = "vbgyor";
         assert_eq!(part1(&input), 30);
 
-        let input = String::from("vvvvvv");
+        let input = "vvvvvv";
         assert_eq!(part1(&input), 35);
     }
 
     #[test]
     fn test_part2() {
-        let input = String::from("vrvbvg");
+        let input = "vrvbvg";
         assert_eq!(part2(&input), 33);
 
-        let input = String::from("groovyyoyo");
+        let input = "groovyyoyo";
         assert_eq!(part2(&input), 55);
 
-        let input = String::from("roygbvroygbvroygbv");
+        let input = "roygbvroygbvroygbv";
         assert_eq!(part2(&input), 103);
     }
 }
