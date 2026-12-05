@@ -2284,7 +2284,7 @@ for (let i = 0; i < 3; i++) {
   const maxElfWeight = Math.max(...elfCarrying);
   const maxElfNumber = elfCarrying.indexOf(maxElfWeight);
   top3Elves += maxElfWeight;
-  elfCarrying.splice(maxElfNumber);
+  elfCarrying.splice(maxElfNumber, 1);
 }
 
 console.log(top3Elves);
