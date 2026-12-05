@@ -1,13 +1,41 @@
-use std::fs::File;
-use std::io::{self, BufRead};
+use std::fs::read_to_string;
 
 fn main() -> std::io::Result<()> {
-    let file = File::open("./input.txt")?;
-    let reader = io::BufReader::new(file);
+    let raw_input: String = read_to_string("./input.txt")?;
 
-    for line in reader.lines() {
-        let line = line?; // Handle possible I/O errors
+    let input = parse_input(&raw_input);
+    println!("{}", part1(&input));
+    // println!("{}", part2(&input));
+    Ok(())
+}
+
+pub fn parse_input(raw_input: &str) -> ty {
+    todo!();
+}
+
+pub fn part1(input: ty) -> i32 {
+    todo!();
+}
+
+// pub fn part2(input: ty) -> i32 {
+    // todo!();
+// }
+
+#[cfg(test)]
+mod tests {
+    use crate::*;
+
+    #[test]
+    fn test_part1() {
+        todo!();
+        let input = "FOO";
+        assert_eq!(parse_input(part1(&input)), someval, "Test_name");
     }
 
-    Ok(())
+    // #[test]
+    // fn test_part2() {
+    //     todo!();
+    //     let input = "FOO";
+    //     assert_eq!(parse_input(part2(&input)), someval, "Test_name");
+    // }
 }
