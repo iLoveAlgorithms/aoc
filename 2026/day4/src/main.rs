@@ -71,8 +71,6 @@ o??v???y
 
     }
 
-
-
     #[test]
     fn test_part2() {
         let input = "\
