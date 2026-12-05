@@ -4,7 +4,7 @@ fn main() -> std::io::Result<()> {
     let barcodes: String = read_to_string("./input.txt")?;
 
     println!("{}", part1(&barcodes));
-    // println!("{}", part2(&barcodes));
+    println!("{}", part2(&barcodes));
     Ok(())
 }
 
@@ -24,14 +24,14 @@ pub fn part1(barcodes: &str) -> i32 {
                 }
             }
             true
-        }).unwrap_or(1);
+        }).expect("There is a min length");
         acc + min_length as i32
     })
 }
 
-// pub fn part2(blah: &str) -> i32 {
-//     todo!();
-// }
+pub fn part2(barcodes: &str) -> i32 {
+    part1(&barcodes.to_string().replace(char::is_whitespace, ""))
+}
 
 #[cfg(test)]
 mod tests {
@@ -73,10 +73,23 @@ o??v???y
 
 
 
-    // #[test]
-    // fn test_part2() {
-    //     todo!();
-    //     let teststr = "FOO";
-    //     assert_eq!(part2(&teststr), 0, "Test_name");
-    // }
+    #[test]
+    fn test_part2() {
+        let input = "\
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r";
+        assert_eq!(part2(&input), 16, "Joined");
+    }
 }
